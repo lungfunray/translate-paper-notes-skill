@@ -1,0 +1,4 @@
+interface:
+  display_name: "英文论文翻译与阅读笔记"
+  short_description: "将英文论文制作成忠实双语翻译、自然客观笔记与独立HTML页面"
+  default_prompt: "Use $translate-paper-notes to translate this English paper into a standalone bilingual HTML with natural, objective reading notes."

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paper-document-id" content="{{DOCUMENT_ID}}">
+<title>{{DOCUMENT_TITLE}} - 分段双语翻译</title>
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--ink:#20201d;--muted:#6f6b62;
+  --line:#ded8cb;--en:#5f6772;--accent:#173f8a;--note:#b42318;
+  --note-bg:#fff0ed;--pair:#faf8f2;--shadow:0 18px 60px rgba(61,52,37,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.72}
+.layout{display:grid;grid-template-columns:300px minmax(0,900px);gap:34px;max-width:1270px;margin:auto;padding:24px}
+.sidebar{position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.controls{display:grid;gap:8px;margin-bottom:14px}
+button{border:1px solid var(--line);background:var(--pair);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.toc{display:flex;flex-direction:column;gap:4px}
+.toc a{color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:7px;font-size:13px}
+.toc a:hover{background:var(--pair);color:var(--accent)}
+.toc-l2{margin-left:8px}.toc-l3{margin-left:18px}
+main{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:48px 58px 80px;box-shadow:var(--shadow);min-width:0}
+h1{font-family:"Noto Serif SC","SimSun",serif;font-size:36px;line-height:1.3;margin-top:0}
+.subtitle{font-size:22px;color:var(--muted);font-weight:500}
+h2{font-family:"Noto Serif SC","SimSun",serif;margin-top:58px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+h3{margin-top:38px;color:var(--accent)}
+blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--pair);color:var(--muted)}
+.paragraph-pair{border:1px solid var(--line);background:var(--pair);border-radius:13px;padding:17px 19px;margin:16px 0}
+.paragraph-pair p{margin:4px 0}
+.paragraph-pair .en{color:var(--en);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+.paragraph-pair .zh{color:var(--ink);font-size:17px;line-height:1.9;margin-top:10px}
+.lang-tag{display:inline-block;min-width:30px;margin-right:9px;font:700 10px/1.6 system-ui;border-radius:5px;text-align:center;color:white;background:var(--accent);vertical-align:2px}
+.en .lang-tag{background:#687385}
+.integrated-note{color:var(--note);font-weight:650;background:var(--note-bg);border:1px solid #e8aaa3;border-radius:12px;padding:14px 16px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:13px;display:block;overflow:auto}
+caption{text-align:left;color:var(--accent);font-weight:700;margin-bottom:8px}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;min-width:105px}
+th{background:var(--pair);color:var(--accent)}
+figure{margin:28px auto;text-align:center}
+img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:10px;background:white}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f0e8;border:1px solid var(--line);padding:13px;border-radius:8px;font:13px/1.55 Consolas,monospace}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.summary-grid article{border:1px solid var(--line);background:var(--pair);border-radius:12px;padding:14px 16px}
+.summary-grid article p{margin:6px 0 0}
+body.hide-en .en{display:none}
+@media(max-width:900px){.layout{display:block;padding:10px}.sidebar{position:relative;height:auto;margin-bottom:12px}.toc{max-height:280px;overflow:auto}main{padding:28px 20px}h1{font-size:28px}.summary-grid{grid-template-columns:1fr}}
+@media print{body{background:white}.layout{display:block;max-width:none;padding:0}.sidebar{display:none}main{border:0;box-shadow:none;padding:0}.paragraph-pair,.integrated-note,figure{break-inside:avoid}.summary-grid{display:block}.summary-grid article{margin:10px 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="controls"><button id="toggle-en">隐藏英文</button></div>
+    <nav class="toc">
+      <a class="toc-l1" href="#top">{{SHORT_TITLE}}</a>
+      {{TOC_ITEMS}}
+    </nav>
+  </aside>
+  <main>
+    <h1 id="top">{{DOCUMENT_TITLE}}<br><span class="subtitle">分段双语翻译</span></h1>
+    <blockquote>{{PAPER_INFORMATION}}</blockquote>
+    {{DOCUMENT_CONTENT}}
+  </main>
+</div>
+<script>
+document.getElementById("toggle-en").addEventListener("click", event => {
+  document.body.classList.toggle("hide-en");
+  event.target.textContent = document.body.classList.contains("hide-en") ? "显示英文" : "隐藏英文";
+});
+</script>
+</body>
+</html>

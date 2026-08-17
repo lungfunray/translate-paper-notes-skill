@@ -66,6 +66,16 @@ Signal levels 2–4 with wording such as “这说明”“可以解释为”“
 - Use an embedded image when reconstruction risks changing visual meaning.
 - Keep source order and cross-references intact.
 
+## Sidebar navigation
+
+- Keep the sidebar sticky on desktop and independently scrollable when its contents exceed the viewport.
+- Set the desktop grid to `align-items: start`. If horizontal clipping is needed on `html` or `body`, use `overflow-x: clip`, not `overflow-x: hidden`, because a hidden-overflow ancestor can break `position: sticky`.
+- Use scrollspy behavior: highlight the table-of-contents link for the section currently crossing the reading probe near the top of the viewport.
+- When the active section changes, adjust only the sidebar's own `scrollTop` so the active link remains visible; do not call `scrollIntoView()` in a way that moves the article unexpectedly.
+- Mark the active link with `.active` and `aria-current="location"`.
+- Throttle document-scroll handling with `requestAnimationFrame`, and resynchronize after resize, hash changes, and table-of-contents clicks.
+- At narrow widths, keep the existing compact, non-sticky navigation behavior.
+
 ## Final synthesis
 
 The synthesis should be shorter than the body notes and should not merely repeat them. It should make the paper retrievable later: problem, mechanism, evidence, limitations, and relevance should be obvious at a glance.

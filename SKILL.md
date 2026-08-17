@@ -1,6 +1,6 @@
 ---
 name: translate-paper-notes
-description: Translate an English academic paper into faithful Chinese, preserve its original structure, formulas, tables, figures, citations, and important English passages, add natural and objective analytical reading notes, and package everything as a standalone bilingual HTML document. Use when the user asks to translate, closely read, annotate, or make reusable study notes for an English paper or PDF, especially when they want semantic paragraph grouping, a hide-English control, an indexed sidebar, embedded images, or the same style as the AgentDojo translation notes.
+description: Translate an English academic paper into faithful Chinese, preserve its original structure, formulas, tables, figures, citations, and important English passages, add natural and objective analytical reading notes, and package everything as a standalone bilingual HTML document with a hide-English control and a scroll-synchronized indexed sidebar. Use when the user asks to translate, closely read, annotate, or make reusable study notes for an English paper or PDF, or asks to create, repair, or update the navigation and reading experience of an existing paper-translation HTML, especially when they want semantic paragraph grouping, embedded images, active-section highlighting, automatic table-of-contents scrolling, or the same style as the AgentDojo translation notes.
 ---
 
 # Translate Paper Notes
@@ -124,6 +124,7 @@ Produce one UTF-8 HTML file that:
 - works when copied to another computer;
 - contains no dependency on a Markdown file;
 - has a left sidebar containing only the English visibility button and table of contents unless the user requests more controls;
+- highlights the section currently being read and automatically scrolls the sidebar so its active table-of-contents link stays visible while the body moves;
 - hides or shows complete English blocks without affecting Chinese text;
 - uses stable section IDs and valid table-of-contents anchors;
 - prints cleanly;
@@ -144,7 +145,8 @@ Perform all of the following before delivery:
 
    `python scripts/validate_translation_html.py <output.html>`
 
-7. Open the HTML in a browser, test the English toggle and every table-of-contents link, and visually inspect representative pages at desktop and narrow widths.
-8. Report the output path and any intentionally omitted material.
+7. Open the HTML in a browser, test the English toggle and every table-of-contents link, then scroll through several distant sections and confirm that the active link changes and remains visible inside the sidebar without moving the main page unexpectedly.
+8. Visually inspect representative pages at desktop and narrow widths.
+9. Report the output path and any intentionally omitted material.
 
 Do not declare completion if the validator fails or if visual inspection reveals clipped figures, broken formulas, empty labels, dangling titles, or fragmented sections.

@@ -108,6 +108,16 @@ def validate(path: Path) -> list[str]:
         errors.append("The English visibility control is missing.")
     if not re.search(r"body\.hide-en\s+\.en", text):
         errors.append("The CSS rule for hiding English is missing.")
+    if not re.search(r"\.toc\s+a\.active", text):
+        errors.append("The active table-of-contents link style is missing.")
+    if not re.search(r'data-toc-scrollspy=["\']v1["\']', text):
+        errors.append("The scroll-synchronized table-of-contents script is missing.")
+    if "sidebar.scrollTop" not in text or "aria-current" not in text:
+        errors.append("The table-of-contents script does not keep the active link visible and accessible.")
+    if "toc-sticky-fix-v1" not in text or not re.search(r"\.layout\s*\{[^}]*align-items\s*:\s*start", text, re.S):
+        errors.append("The desktop grid does not contain the sticky-sidebar alignment fix.")
+    if re.search(r"(?:html|body)\s*\{[^}]*overflow-x\s*:\s*hidden", text, re.S):
+        errors.append("html/body uses overflow-x:hidden, which can break the sticky sidebar; use overflow-x:clip.")
 
     return errors
 
